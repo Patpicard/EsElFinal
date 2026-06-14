@@ -1,0 +1,45 @@
+<div class="chat-container">
+  <!-- Cabecera opcional para saber con quién hablamos -->
+  <header class="chat-header">
+    <h3>Conversando con {{ nombreContacto() }}</h3>
+  </header>
+
+  <!-- Historial de Mensajes con @for [1, 5] -->
+ <div class="messages-list">
+    
+    @for (msg of mensajes(); track msg.timestamp) {
+      
+      <!-- WRAPPER: Empuja el mensaje a la izq o der según el emisor [3] -->
+      <div class="message-wrapper" [ngClass]="msg.emisor">
+        
+        <!-- BUBBLE: La burbuja de color que contiene el texto -->
+        <div class="bubble">
+          {{ msg.texto }}
+          <small class="time">{{ msg.timestamp | date:'shortTime' }}</small>
+        </div>
+
+      </div> <!-- Fin message-wrapper -->
+
+    } @empty {
+      <p class="empty-msg">No hay mensajes en esta conversación.</p>
+    }
+
+  </div>
+
+  <!-- Formulario Reactivo para enviar mensajes [1, 6] -->
+  <footer class="chat-input">
+    <div class="form-group">
+      <input 
+        type="text" 
+        [formControl]="nuevoMensaje" 
+        placeholder="Escribí un mensaje..."
+        (keyup.enter)="enviarMensaje()">
+      
+      <button 
+        (click)="enviarMensaje()" 
+        [disabled]="nuevoMensaje.invalid">
+        Enviar
+      </button>
+    </div>
+  </footer>
+</div>

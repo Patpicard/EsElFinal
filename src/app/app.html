@@ -1,25 +1,38 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-
-
-<main class="main">
-  
+<main class="app-layout">
+ 
+  <aside class="sidebar-panel">
+    <!-- Por ahora solo un comentario para ver si carga -->
+    <div class="placeholder-sidebar">
+      <h3>Mis Escritores</h3>
+     <ul class="chat-list">
+      <!-- Usamos @for para iterar los contactos según la consigna [3, 5] -->
+      @for (escritor of listaEscritores; track escritor.id) {
+        <li class="chat-item" 
+            [routerLink]="['/chats', escritor.id]" 
+            routerLinkActive="active">
+          
+          <img [src]="escritor.avatar" [alt]="escritor.nombre" class="avatar">
+          
+          <div class="chat-info">
+            <span class="nombre">{{ escritor.nombre }}</span>
+            <!-- Usamos @if para mostrar el estado visualmente [3, 6] -->
+            <small class="estado">
+              @if (escritor.estado === 'online') {
+                <span class="dot online"></span> Online
+              } @else {
+                {{ escritor.estado }}
+              }
+            </small>
+          </div>
+        </li>
+      }
+    </ul> 
+    </div>
+  </aside>
+ 
+  <section class="main-content"> 
+    <router-outlet></router-outlet>
+  </section>
 </main>
-
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-
-<router-outlet />
+ 
