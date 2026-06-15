@@ -59,13 +59,14 @@ getChats(): Chat[] {
     return this.chats;
   }
   getMensajesPorId(id: string): Mensaje[] {
-    return this.historialMensajes[id] || [];
+    //return this.historialMensajes[id] || []; 
+    return this.historialSignal()[id] || []; 
   }
 
 enviarMensaje(idChat: string, texto: string, emisor: 'usuario' | 'app') {
     const nuevo: Mensaje = { texto, emisor, timestamp: new Date() };
 
-    // 2. Actualizamos el signal usando .update() [2]
+    // 2. Actualizamos el signal usando .update()  
     this.historialSignal.update(historial => {
       const mensajesActuales = historial[idChat] || [];
       return {
@@ -74,7 +75,7 @@ enviarMensaje(idChat: string, texto: string, emisor: 'usuario' | 'app') {
       };
     });
 
-    // 3. Respuesta automática con retardo (Consigna) [5]
+    // 3. Respuesta automática con retardo 
     if (emisor === 'usuario') {
       setTimeout(() => {
        

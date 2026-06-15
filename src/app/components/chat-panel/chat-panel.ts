@@ -20,12 +20,13 @@ export class ChatComponent implements OnInit {
   private chatService = inject(ChatService);
  private router = inject(Router);
  idActual = signal<string>(''); 
-  mensajes = computed(() => {
-  
-  const id = this.idActual(); 
-  return this.chatService.historial()[id] || [];
+
+
+mensajes = computed(() => {
+  const id = this.chatService.idActivo() ?? ''; //
+  return this.chatService.getMensajesPorId(id); // 
 });
-  
+
   ngOnInit(): void {
    /* this.route.paramMap.subscribe(params => {
       const id = params.get('id');
@@ -74,12 +75,17 @@ nombreContacto = computed(() => {
 enviarMensaje() {
   if (this.nuevoMensaje.valid) {
     const texto = this.nuevoMensaje.value;
-     
-    this.chatService.enviarMensaje(this.idActual(), texto, 'usuario');
- 
-     //this.mensajes = this.chatService.getMensajesPorId(this.idActual());
-    this.nuevoMensaje.reset();
- 
+      const id = this.chatService.idActivo(); 
+
+
+  if (id && texto) {
+    this.chatService.enviarMensaje(id, texto, 'usuario'); // Llamamos al servicio
+    this.nuevoMensaje.reset(); // Limpiamos el input
+  } else {
+    console.error("No hay ID activo o el texto está vacío");
   }
+}
+
+  
 }
 }
