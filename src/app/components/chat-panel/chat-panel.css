@@ -88,3 +88,18 @@ button:disabled {
   background-color: #ccc;
   cursor: not-allowed;
 }
+.btn-volver {
+  display: none; /* Oculto por defecto en escritorio */
+  background: none;
+  border: none;
+  color: #0084ff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 10px;
+}
+@media (max-width: 768px) {
+  .btn-volver {
+    display: block; /* Solo aparece en celulares */
+    margin-right: 10px;
+  }
+}

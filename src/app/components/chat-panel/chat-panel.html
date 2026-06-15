@@ -1,15 +1,20 @@
 <div class="chat-container">
   <!-- Cabecera opcional para saber con quién hablamos -->
-  <header class="chat-header">
+  <header class="chat-header"> 
+     <button class="btn-volver" (click)="irALista()">
+    ← Volver
+  </button>
+  
     <h3>Conversando con {{ nombreContacto() }}</h3>
+    
   </header>
 
-  <!-- Historial de Mensajes con @for [1, 5] -->
+  <!-- Historial de Mensajes con @for  -->
  <div class="messages-list">
     
     @for (msg of mensajes(); track msg.timestamp) {
       
-      <!-- WRAPPER: Empuja el mensaje a la izq o der según el emisor [3] -->
+      <!-- WRAPPER: Empuja el mensaje a la izq o der según el emisor   -->
       <div class="message-wrapper" [ngClass]="msg.emisor">
         
         <!-- BUBBLE: La burbuja de color que contiene el texto -->
@@ -26,7 +31,7 @@
 
   </div>
 
-  <!-- Formulario Reactivo para enviar mensajes [1, 6] -->
+  <!-- Formulario Reactivo para enviar mensajes   -->
   <footer class="chat-input">
     <div class="form-group">
       <input 

@@ -1,10 +1,17 @@
  
-.app-layout { 
+.app-layoutold { 
   display: grid;  
   grid-template-columns: 350px 1fr; 
   height: 100vh; 
   overflow: hidden; 
 }
+.app-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr; /* [3] */
+  height: 100vh;
+}
+
+
 
 .sidebar-panel { 
   border-right: 1px solid #ddd; 
@@ -24,7 +31,13 @@
   .app-layout {
     grid-template-columns: 1fr;
   }
+  .pantalla-chat .sidebar-panel {
+    display: none;
+  }
 }
+
+
+
 .chat-item {
   display: flex;           /* Alinea la imagen y el bloque de texto de lado a lado [1, 2] */
   align-items: center;     /* Centra verticalmente el avatar con respecto al texto */

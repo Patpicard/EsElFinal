@@ -48,9 +48,11 @@ export class ChatService {
      '3': [{ texto: 'Cuando despertó, el dinosaurio todavía estaba allí.', emisor: 'app', timestamp: new Date() }],
     '4': [], '5': [], '6': [], '7': [], '8': [], '9': [], '10': [], '11': []
   });
-  constructor() {}
 
- get historial() {
+idActivo = signal<string | null>(null);
+  constructor() {} 
+  
+  get historial() {
     return this.historialSignal.asReadonly();
   }
 getChats(): Chat[] {

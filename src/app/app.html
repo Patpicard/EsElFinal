@@ -1,12 +1,14 @@
 
-<main class="app-layout">
+<main class="app-layout"  [ngClass]="{'pantalla-chat': esChatAbierto()}">
  
   <aside class="sidebar-panel">
     <!-- Por ahora solo un comentario para ver si carga -->
     <div class="placeholder-sidebar">
       <h3>Mis Escritores</h3>
      <ul class="chat-list">
-      <!-- Usamos @for para iterar los contactos según la consigna [3, 5] -->
+      
+
+      <!-- Usamos @for para iterar los contactos según la consigna -->
       @for (escritor of listaEscritores; track escritor.id) {
         <li class="chat-item" 
             [routerLink]="['/chats', escritor.id]" 
@@ -16,7 +18,7 @@
           
           <div class="chat-info">
             <span class="nombre">{{ escritor.nombre }}</span>
-            <!-- Usamos @if para mostrar el estado visualmente [3, 6] -->
+            <!-- Usamos @if para mostrar el estado visualmente-->
             <small class="estado">
               @if (escritor.estado === 'online') {
                 <span class="dot online"></span> Online
